@@ -1,11 +1,26 @@
 import pygame
-
+import os
 
 class Pers(pygame.sprite.Sprite):
     def __init__(self):
         pygame.sprite.Sprite.__init__(self)
-        self.image = pygame.surface.Surface((20, 20), 0, 32)
-        self.image.fill((255, 255, 0))
+        name_pref = 'character_green_'
+        self.images = {
+            'climb': [
+                pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'climb_a.png')), 0.5),
+                pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'climb_b.png')), 0.5),
+            ],
+            'walk': [
+                pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_a.png')), 0.5),
+                pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_b.png')), 0.5),
+            ],
+        }
+        self.mode = 'walk'
+        self.frame_number = 0
+        self.image = self.images[self.mode][self.frame_number]
+        self.last_animation = pygame.time.get_ticks()
+        # self.image = pygame.surface.Surface((20, 20), 0, 32)
+        # self.image.fill((255, 255, 0))
         self.rect = self.image.get_rect()
         self.rect.center = (400, 300)
         all_sprites.add(self)
@@ -13,10 +28,41 @@ class Pers(pygame.sprite.Sprite):
     def update(self):
         key_pressed = pygame.key.get_pressed()
         if key_pressed[pygame.K_LEFT]:
+            self.mode = 'walk'
             self.rect.centerx -= 1
+            now = pygame.time.get_ticks()
+            if now - self.last_animation > animation_rate:
+                self.frame_number = (self.frame_number + 1) % 2
+                self.image = self.images[self.mode][self.frame_number]
+                self.last_animation = now
         if key_pressed[pygame.K_RIGHT]:
+            self.mode = 'walk'
             self.rect.centerx += 1
+            now = pygame.time.get_ticks()
+            if now - self.last_animation > animation_rate:
+                self.frame_number = (self.frame_number + 1) % 2
+                self.image = self.images[self.mode][self.frame_number]
+                self.last_animation = now
+        if key_pressed[pygame.K_UP]:
+            self.mode = 'climb'
+            self.rect.centery -= 1
+            now = pygame.time.get_ticks()
+            if now - self.last_animation > animation_rate:
+                self.frame_number = (self.frame_number + 1) % 2
+                self.image = self.images[self.mode][self.frame_number]
+                self.last_animation = now
+        if key_pressed[pygame.K_DOWN]:
+            self.mode = 'climb'
+            self.rect.centery += 1
+            now = pygame.time.get_ticks()
+            if now - self.last_animation > animation_rate:
+                self.frame_number = (self.frame_number + 1) % 2
+                self.image = self.images[self.mode][self.frame_number]
+                self.last_animation = now
 
+app_dir = os.path.dirname(__file__)
+char_dir = os.path.join(app_dir, 'Sprites', 'Characters', 'Default')
+animation_rate = 100
 
 pygame.init()
 
