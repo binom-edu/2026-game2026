@@ -14,6 +14,10 @@ class Pers(pygame.sprite.Sprite):
                 pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_a.png')), 0.5),
                 pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_b.png')), 0.5),
             ],
+            'idle': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'idle.png')), 0.5),
+            'duck': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'duck.png')), 0.5),
+            'hit': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'hit.png')), 0.5),
+            'jump': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'jump.png')), 0.5),
         }
         self.mode = 'walk'
         self.frame_number = 0
@@ -29,7 +33,7 @@ class Pers(pygame.sprite.Sprite):
         key_pressed = pygame.key.get_pressed()
         if key_pressed[pygame.K_LEFT]:
             self.mode = 'walk'
-            self.rect.centerx -= 1
+            self.rect.centerx -= 2
             now = pygame.time.get_ticks()
             if now - self.last_animation > animation_rate:
                 self.frame_number = (self.frame_number + 1) % 2
@@ -37,7 +41,7 @@ class Pers(pygame.sprite.Sprite):
                 self.last_animation = now
         if key_pressed[pygame.K_RIGHT]:
             self.mode = 'walk'
-            self.rect.centerx += 1
+            self.rect.centerx += 2
             now = pygame.time.get_ticks()
             if now - self.last_animation > animation_rate:
                 self.frame_number = (self.frame_number + 1) % 2
