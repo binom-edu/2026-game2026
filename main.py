@@ -78,7 +78,7 @@ animation_rate = 100
 
 pygame.init()
 
-screen = pygame.display.set_mode((800, 600), 0, 32)
+screen = pygame.display.set_mode((960, 640), 0, 32)
 pygame.display.set_caption('Платформер')
 
 FPS = 30
