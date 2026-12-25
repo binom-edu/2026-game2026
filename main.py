@@ -31,33 +31,19 @@ class Pers(pygame.sprite.Sprite):
 
     def update(self):
         key_pressed = pygame.key.get_pressed()
-        if key_pressed[pygame.K_LEFT]:
-            self.mode = 'walk'
-            self.rect.centerx -= 2
-            now = pygame.time.get_ticks()
-            if now - self.last_animation > animation_rate:
-                self.frame_number = (self.frame_number + 1) % 2
-                self.image = self.images[self.mode][self.frame_number]
-                self.last_animation = now
-        if key_pressed[pygame.K_RIGHT]:
-            self.mode = 'walk'
-            self.rect.centerx += 2
-            now = pygame.time.get_ticks()
-            if now - self.last_animation > animation_rate:
-                self.frame_number = (self.frame_number + 1) % 2
-                self.image = self.images[self.mode][self.frame_number]
-                self.last_animation = now
-        if key_pressed[pygame.K_UP]:
-            self.mode = 'climb'
-            self.rect.centery -= 1
-            now = pygame.time.get_ticks()
-            if now - self.last_animation > animation_rate:
-                self.frame_number = (self.frame_number + 1) % 2
-                self.image = self.images[self.mode][self.frame_number]
-                self.last_animation = now
-        if key_pressed[pygame.K_DOWN]:
-            self.mode = 'climb'
-            self.rect.centery += 1
+        if any(key_pressed[i] for i in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_UP, pygame.K_DOWN)):
+            if key_pressed[pygame.K_LEFT]:
+                self.mode = 'walk'
+                self.rect.centerx -= 2
+            if key_pressed[pygame.K_RIGHT]:
+                self.mode = 'walk'
+                self.rect.centerx += 2
+            if key_pressed[pygame.K_UP]:
+                self.mode = 'climb'
+                self.rect.centery -= 1
+            if key_pressed[pygame.K_DOWN]:
+                self.mode = 'climb'
+                self.rect.centery += 1
             now = pygame.time.get_ticks()
             if now - self.last_animation > animation_rate:
                 self.frame_number = (self.frame_number + 1) % 2
