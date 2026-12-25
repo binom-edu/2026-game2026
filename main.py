@@ -49,6 +49,9 @@ class Pers(pygame.sprite.Sprite):
                 self.frame_number = (self.frame_number + 1) % 2
                 self.image = self.images[self.mode][self.frame_number]
                 self.last_animation = now
+        else:
+            self.mode = 'idle'
+            self.image = self.images[self.mode]
 
 app_dir = os.path.dirname(__file__)
 char_dir = os.path.join(app_dir, 'Sprites', 'Characters', 'Default')
