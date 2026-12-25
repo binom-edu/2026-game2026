@@ -6,22 +6,39 @@ class Pers(pygame.sprite.Sprite):
         pygame.sprite.Sprite.__init__(self)
         name_pref = 'character_green_'
         self.images = {
-            'climb': [
-                pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'climb_a.png')), 0.5),
-                pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'climb_b.png')), 0.5),
-            ],
-            'walk': [
-                pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_a.png')), 0.5),
-                pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_b.png')), 0.5),
-            ],
-            'idle': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'idle.png')), 0.5),
-            'duck': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'duck.png')), 0.5),
-            'hit': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'hit.png')), 0.5),
-            'jump': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'jump.png')), 0.5),
+            'right': {
+                'climb': [
+                    pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'climb_a.png')), 0.5),
+                    pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'climb_b.png')), 0.5),
+                ],
+                'walk': [
+                    pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_a.png')), 0.5),
+                    pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_b.png')), 0.5),
+                ],
+                'idle': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'idle.png')), 0.5),
+                'duck': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'duck.png')), 0.5),
+                'hit': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'hit.png')), 0.5),
+                'jump': pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'jump.png')), 0.5),
+            },
+            'left': {
+                'climb': [
+                    pygame.transform.flip(pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'climb_a.png')), 0.5), True, False),
+                    pygame.transform.flip(pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'climb_b.png')), 0.5), True, False),
+                ],
+                'walk': [
+                    pygame.transform.flip(pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_a.png')), 0.5), True, False),
+                    pygame.transform.flip(pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'walk_b.png')), 0.5), True, False),
+                ],
+                'idle': pygame.transform.flip(pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'idle.png')), 0.5), True, False),
+                'duck': pygame.transform.flip(pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'duck.png')), 0.5), True, False),
+                'hit': pygame.transform.flip(pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'hit.png')), 0.5), True, False),
+                'jump': pygame.transform.flip(pygame.transform.scale_by(pygame.image.load(os.path.join(char_dir, name_pref + 'jump.png')), 0.5), True, False),
+            },
         }
-        self.mode = 'walk'
+        self.mode = 'idle'
+        self.direction = 'right'
         self.frame_number = 0
-        self.image = self.images[self.mode][self.frame_number]
+        self.image = self.images[self.direction][self.mode]
         self.last_animation = pygame.time.get_ticks()
         # self.image = pygame.surface.Surface((20, 20), 0, 32)
         # self.image.fill((255, 255, 0))
@@ -34,9 +51,11 @@ class Pers(pygame.sprite.Sprite):
         if any(key_pressed[i] for i in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_UP, pygame.K_DOWN)):
             if key_pressed[pygame.K_LEFT]:
                 self.mode = 'walk'
+                self.direction = 'left'
                 self.rect.centerx -= 2
             if key_pressed[pygame.K_RIGHT]:
                 self.mode = 'walk'
+                self.direction = 'right'
                 self.rect.centerx += 2
             if key_pressed[pygame.K_UP]:
                 self.mode = 'climb'
@@ -47,11 +66,11 @@ class Pers(pygame.sprite.Sprite):
             now = pygame.time.get_ticks()
             if now - self.last_animation > animation_rate:
                 self.frame_number = (self.frame_number + 1) % 2
-                self.image = self.images[self.mode][self.frame_number]
+                self.image = self.images[self.direction][self.mode][self.frame_number]
                 self.last_animation = now
         else:
             self.mode = 'idle'
-            self.image = self.images[self.mode]
+            self.image = self.images[self.direction][self.mode]
 
 app_dir = os.path.dirname(__file__)
 char_dir = os.path.join(app_dir, 'Sprites', 'Characters', 'Default')
