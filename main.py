@@ -72,6 +72,19 @@ class Pers(pygame.sprite.Sprite):
             self.mode = 'idle'
             self.image = self.images[self.direction][self.mode]
 
+class Tile(pygame.sprite.Sprite):
+    def __init__(self, _type, coords):
+        pygame.sprite.Sprite.__init__(self)
+        img_dir = os.path.join(app_dir, 'Sprites', 'Tiles', 'Default')
+        names = {
+            'g': 'terrain_grass_block_top.png',
+            'l': 'ladder_middle.png'
+        }
+        self.image = pygame.transform.scale_by(pygame.image.load(os.path.join(img_dir, names[_type])), 0.5)
+        self.rect = self.image.get_rect()
+        self.rect.topleft = coords
+        all_sprites.add(self)
+
 app_dir = os.path.dirname(__file__)
 char_dir = os.path.join(app_dir, 'Sprites', 'Characters', 'Default')
 animation_rate = 100
@@ -86,7 +99,7 @@ clock = pygame.time.Clock()
 
 all_sprites = pygame.sprite.Group()
 pers = Pers()
-
+Tile('g', (700, 300))
 
 game_on = True
 while game_on:
